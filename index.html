@@ -2,7 +2,7 @@
 <!-- © 2026 Joel Garland / Xgo — All rights reserved. Do not copy, redistribute or use commercially without permission. -->
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Xgo 3D Space Modeler — v1.0</title>
+<title>Xgo 3D Space Modeler — v1000.0</title>
 <style>
 *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f172a;color:#e2e8f0}
 header{padding:14px 16px;background:#1e293b;border-bottom:1px solid #334155}
@@ -25,9 +25,28 @@ table{width:100%;border-collapse:collapse;font-size:14px} td,th{padding:7px;bord
 .toolbar button{margin:0}
 footer{padding:16px;text-align:center;color:#64748b;font-size:12px}
 @media(max-width:600px){#view3d{height:280px} h1{font-size:18px}}
-</style></head>
+</style><style id="xgo-spec-style">
+/* Xgo new specifications v1000.0 (28 Dec 2026): left icon rail, phone-first, no overflow */
+html{overflow-x:hidden}
+body{padding-left:56px !important}
+img,canvas,video,iframe,svg{max-width:100%}
+input,select,textarea,button{max-width:100%}
+.xgo-rail{position:fixed;left:0;top:0;bottom:0;width:52px;z-index:9999;display:flex;flex-direction:column;gap:6px;align-items:center;padding:10px 4px;overflow-y:auto;overflow-x:hidden;background:#070d18;border-right:1px solid #1e3a5f;box-sizing:border-box;scrollbar-width:thin}
+.xgo-rail button{flex:0 0 auto;width:42px;height:42px;border-radius:10px;border:1px solid #1e3a5f;background:#0b1626;color:#7dd3fc;font-size:17px;line-height:1;cursor:pointer;padding:0}
+.xgo-rail button:hover,.xgo-rail button:focus-visible{background:#12325a;color:#fff;outline:2px solid #38bdf8;outline-offset:1px}
+.xgo-ver{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 9px;border-radius:999px;background:#0b2a4a;color:#7dd3fc;border:1px solid #1e5a8a;font-size:12px;font-weight:700;letter-spacing:.04em}
+.xgo-spec-help{box-sizing:border-box;width:calc(100% - 24px);max-width:960px;margin:18px auto;padding:16px 18px;background:#0b1220;color:#e2e8f0;border:1px solid #1e3a5f;border-radius:14px;line-height:1.55;font-size:15px;text-align:left}
+.xgo-spec-help h2{margin:0 0 8px;font-size:19px;color:#fff}
+.xgo-spec-help h3{margin:14px 0 6px;font-size:15px;color:#7dd3fc}
+.xgo-spec-help ol{margin:6px 0;padding-left:22px}
+.xgo-spec-help p{margin:6px 0}
+pre{overflow-x:auto;max-width:100%}
+.table-wrap{overflow-x:auto;max-width:100%}
+@media print{.xgo-rail,.xgo-spec-help{display:none !important}body{padding-left:0 !important}}
+</style>
+</head>
 <body>
-<header><h1>🏠 Xgo 3D Space Modeler</h1><p class="sub">Design a room in 3D, place furniture, get an estimate quote, and preview a client website. Demo only — not architectural plans.</p></header>
+<header><h1>🏠 Xgo 3D Space Modeler</h1><span class="xgo-ver">v1000.0</span><p class="sub">Design a room in 3D, place furniture, get an estimate quote, and preview a client website. Demo only — not architectural plans.</p></header>
 <main>
 <div class="notice">DEMO ONLY — estimates only, not a real quote. Dimensions and layouts are for visualisation, not building or architectural accuracy. No real measurements are guaranteed.</div>
 
@@ -82,7 +101,7 @@ footer{padding:16px;text-align:center;color:#64748b;font-size:12px}
 <div id="websitePreview">Tap “Generate website preview”.</div>
 </section>
 </main>
-<footer>Xgo 3D Space Modeler v1.0 • Original Xgo app • Demo only • No external 3D library — isometric canvas view • No data leaves your device (save uses your browser only)</footer>
+<footer>Xgo 3D Space Modeler v1000.0 • Original Xgo app • Demo only • No external 3D library — isometric canvas view • No data leaves your device (save uses your browser only)</footer>
 <script>
 var state={name:"Living Room — Coolum Beach House",width:6,depth:5,height:2.7,wall:"#e8ddd0",floor:"#b08968",style:"Coastal",items:[],selected:-1,angle:45,zoom:1};
 var PRICES={sofa:1299,table:649,bed:1499,desk:499,chair:189,wardrobe:999,tv:899,plant:89};
@@ -126,4 +145,57 @@ $("websiteBtn").onclick=function(){var items=state.items.map(function(i){return 
  $("websitePreview").textContent="— CLIENT WEBSITE PREVIEW —\n"+state.name+"\nStyle: "+state.style+"\nRoom: "+state.width+" × "+state.depth+" m • Floor "+floorArea().toFixed(1)+" m²\n\nFurniture:\n"+items+"\n\nEstimated total: $"+(floorArea()*45+wallArea()*30+1300+furnitureTotal()).toLocaleString()+" AUD (estimate only)\n\nDesigned with Xgo 3D Space Modeler • Contact your designer to confirm."};
 renderItems();draw();
 </script><footer class="xgo-copyright" style="text-align:center;font-size:12px;opacity:.7;padding:12px;">© 2026 Joel Garland / Xgo — All rights reserved. Do not copy, redistribute or use commercially without permission.</footer>
+
+<nav class="xgo-rail" aria-label="Xgo 3D Space Modeler sections">
+  <button type="button" data-xgo-target="top" title="Top" aria-label="Scroll to top">⌂</button>
+  <button type="button" data-xgo-target="0" title="1. Room" aria-label="Go to section: 1. Room">▦</button>
+  <button type="button" data-xgo-target="1" title="2. Furniture — tap to add, then move it" aria-label="Go to section: 2. Furniture — tap to add, then move it">◉</button>
+  <button type="button" data-xgo-target="2" title="3. Save / load" aria-label="Go to section: 3. Save / load">☰</button>
+  <button type="button" data-xgo-target="3" title="4. Quote — estimate only" aria-label="Go to section: 4. Quote — estimate only">▤</button>
+  <button type="button" data-xgo-target="4" title="5. Client website preview" aria-label="Go to section: 5. Client website preview">⬢</button>
+  <button type="button" data-xgo-target="help" title="Help, limits and privacy" aria-label="Go to help, limits and privacy">?</button>
+</nav>
+<section class="xgo-spec-help" id="xgo-help" aria-label="Help, honest limits and privacy">
+  <h2>Xgo 3D Space Modeler <span class="xgo-ver">v1000.0</span></h2>
+  <p>Use the icon rail on the left to jump between sections on your phone — every button works. This is a separate, single-purpose Xgo package.</p>
+  <h3>How to use</h3>
+  <ol>
+    <li>Set the room name, width, depth, height, wall/floor colours and style, then tap Apply room.</li>
+    <li>Tap a furniture item to add it, select it in the list, and use the move/rotate/delete buttons to place it.</li>
+    <li>Rotate/zoom the 3D view to check the layout, then save the design or export it as JSON.</li>
+    <li>Generate the estimate quote and client website preview to share the idea.</li>
+  </ol>
+  <h3>Honest limits</h3>
+  <p>Demo/visualisation only — not architectural or building plans, dimensions are not guaranteed accurate, and the quote is an estimate with demo prices, not a real quote. Get a licensed builder/designer before spending.</p>
+  <h3>Local &amp; privacy</h3>
+  <p>Local only: designs save in this browser (localStorage) and exports download to your device. No account and no network calls.</p>
+  <p>© Joel Garland / Xgo — All Rights Reserved. Ask first / open an issue before coding; pull requests only, at least one approval, and moelzy merges.</p>
+</section>
+
+<script>
+/* Xgo v1000.0 left icon rail: every button scrolls to top, a section, or help */
+(function(){
+  function go(el){
+    if(!el){try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){window.scrollTo(0,0);}return;}
+    var panel=el.closest?el.closest('[id^="panel-"],[id^="tab-"]'):null;
+    if(panel){
+      var key=panel.id.replace(/^(panel|tab)-/,'');
+      var tab=document.querySelector('[data-tab="'+key+'"]')||document.getElementById('tab'+key.charAt(0).toUpperCase()+key.slice(1));
+      if(tab&&el.offsetParent===null){try{tab.click();}catch(e){}}
+    }
+    if(el.offsetParent===null){var vis=heads.filter(function(h){return h.offsetParent!==null;})[0];if(vis&&vis!==el)el=vis;}
+    try{el.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){try{el.scrollIntoView();}catch(e2){}}
+  }
+  var heads=Array.prototype.slice.call(document.querySelectorAll('h2')).filter(function(h){return !h.closest('#xgo-help');});
+  document.querySelectorAll('.xgo-rail button[data-xgo-target]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var t=btn.getAttribute('data-xgo-target');
+      if(t==='top'){go(null);}
+      else if(t==='help'){go(document.getElementById('xgo-help'));}
+      else{go(heads[parseInt(t,10)]||null);}
+    });
+  });
+})();
+</script>
+
 </body></html>
